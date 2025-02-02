@@ -50,12 +50,28 @@
 
 # 処理3 : 文字コード変換&ファイル転送
 - mtoの場合
-  - FTP GET -> 
+  - FTP GET -> Java化
     - FTPコマンド作成 : テンプレートファイルの get XXXX のXXXXを入力ファイル:データセット名に文字列置換
     - FTP実行
+  - fdf最終行の2列目が"DELIMITER=LF"の場合、expand2引数に "--addLF"追加
   - 文字コード変換
+    - 入力ファイル=データセット名
+    - 出力ファイル=第3引数
+    - ASCIIファイル=e2s
+    - EBCDICファイル
+    - coldef
+    - expand2実行
 
 - otmの場合
+  - fdf最終行の2列目が"DELIMITER=LF"なしの場合、expand2引数に "maxlength="行数-1の開始位置+byte数 追加　？
   - 文字コード変換
-  - FTP PUT
+    - 入力ファイル=第2引数
+    - 出力ファイル=第3引数のデータセット名
+    - ASCIIファイル=s2e
+    - EBCDICファイル
+    - coldefあり、なしの場合あり　？
+    - expand2実行
+  - FTP PUT -> Java化
+    - FTPコマンド作成 : テンプレートファイルの get XXXX のXXXXを出力ファイル:データセット名に文字列置換
+    - FTP実行
 
